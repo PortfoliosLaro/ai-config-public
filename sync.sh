@@ -45,15 +45,7 @@ backup_existing() {
   local rel="$3"
   [[ "$DO_BACKUP" -eq 0 || ! -e "$target" ]] && return 0
   local dest="$BACKUP_ROOT/$area/$rel"
-  if [[ -n "$MEMORY_INDEX_TMP" ]]; then
-  rm -f "$MEMORY_INDEX_TMP"
-fi
-
-if [[ "$DRY_RUN" -eq 0 && -n "$LOCAL_REMOTE_URL" && -f "$REPO_ROOT/scripts/sync-memory.sh" ]]; then
-  bash "$REPO_ROOT/scripts/sync-memory.sh"
-fi
-
-if [[ "$DRY_RUN" -eq 1 ]]; then
+  if [[ "$DRY_RUN" -eq 1 ]]; then
     echo "[DryRun][Backup] Respaldaria: $target -> $dest"
     return 0
   fi
@@ -304,15 +296,7 @@ prune_and_save_state() {
       if [[ -z "${current_map[$old_rel]+x}" ]]; then
         local target="$base_dir/$old_rel"
         if [[ -e "$target" ]]; then
-          if [[ -n "$MEMORY_INDEX_TMP" ]]; then
-  rm -f "$MEMORY_INDEX_TMP"
-fi
-
-if [[ "$DRY_RUN" -eq 0 && -n "$LOCAL_REMOTE_URL" && -f "$REPO_ROOT/scripts/sync-memory.sh" ]]; then
-  bash "$REPO_ROOT/scripts/sync-memory.sh"
-fi
-
-if [[ "$DRY_RUN" -eq 1 ]]; then
+          if [[ "$DRY_RUN" -eq 1 ]]; then
             echo "[DryRun][Prune] Eliminaria: $target"
           else
             rm -rf "$target"
@@ -356,15 +340,7 @@ sync_global_gitignore() {
   fi
 
   if [[ ! -f "$target_path" ]]; then
-    if [[ -n "$MEMORY_INDEX_TMP" ]]; then
-  rm -f "$MEMORY_INDEX_TMP"
-fi
-
-if [[ "$DRY_RUN" -eq 0 && -n "$LOCAL_REMOTE_URL" && -f "$REPO_ROOT/scripts/sync-memory.sh" ]]; then
-  bash "$REPO_ROOT/scripts/sync-memory.sh"
-fi
-
-if [[ "$DRY_RUN" -eq 1 ]]; then
+    if [[ "$DRY_RUN" -eq 1 ]]; then
       echo "[DryRun][Git] Crearia $target_path desde git/gitignore_global"
       return 0
     fi
@@ -393,15 +369,7 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
     return 0
   fi
 
-  if [[ -n "$MEMORY_INDEX_TMP" ]]; then
-  rm -f "$MEMORY_INDEX_TMP"
-fi
-
-if [[ "$DRY_RUN" -eq 0 && -n "$LOCAL_REMOTE_URL" && -f "$REPO_ROOT/scripts/sync-memory.sh" ]]; then
-  bash "$REPO_ROOT/scripts/sync-memory.sh"
-fi
-
-if [[ "$DRY_RUN" -eq 1 ]]; then
+  if [[ "$DRY_RUN" -eq 1 ]]; then
     echo "[DryRun][Git] Anadiria a $target_path: ${missing[*]}"
     return 0
   fi

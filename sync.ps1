@@ -99,14 +99,7 @@ function Backup-ExistingTarget {
 
     if (-not $Backup -or -not (Test-Path $TargetPath)) { return }
     $backupDest = Join-Path (Join-Path $backupRoot $Area) $RelativePath
-    if (-not $DryRun -and -not [string]::IsNullOrWhiteSpace($localRemoteUrl)) {
-    $syncMemoryScript = Join-Path $repoRoot 'scripts\sync-memory.ps1'
-    if (Test-Path $syncMemoryScript) {
-        & $syncMemoryScript
-    }
-}
-
-if ($DryRun) {
+    if ($DryRun) {
         Write-Host "[DryRun][Backup] Respaldaria: $TargetPath -> $backupDest" -ForegroundColor DarkCyan
         return
     }
@@ -282,14 +275,7 @@ function Sync-DirectoryMirror {
         [string]$Destination
     )
 
-    if (-not $DryRun -and -not [string]::IsNullOrWhiteSpace($localRemoteUrl)) {
-    $syncMemoryScript = Join-Path $repoRoot 'scripts\sync-memory.ps1'
-    if (Test-Path $syncMemoryScript) {
-        & $syncMemoryScript
-    }
-}
-
-if ($DryRun) { return }
+    if ($DryRun) { return }
     New-Item -ItemType Directory -Path $Destination -Force | Out-Null
     & robocopy $Source $Destination /MIR /NFL /NDL /NJH /NJS /NC /NS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) {
@@ -316,14 +302,7 @@ function Update-ManagedStateAndPrune {
         if (-not $currentSet.Contains($oldRel)) {
             $target = Join-Path $BaseDir $oldRel
             if (Test-Path $target) {
-                if (-not $DryRun -and -not [string]::IsNullOrWhiteSpace($localRemoteUrl)) {
-    $syncMemoryScript = Join-Path $repoRoot 'scripts\sync-memory.ps1'
-    if (Test-Path $syncMemoryScript) {
-        & $syncMemoryScript
-    }
-}
-
-if ($DryRun) {
+                if ($DryRun) {
                     Write-Host "[DryRun][Prune] Eliminaria: $target" -ForegroundColor DarkYellow
                 } else {
                     Remove-Item -Path $target -Recurse -Force
@@ -380,14 +359,7 @@ function Sync-GlobalGitignore {
     }
 
     if (-not (Test-Path $targetPath)) {
-        if (-not $DryRun -and -not [string]::IsNullOrWhiteSpace($localRemoteUrl)) {
-    $syncMemoryScript = Join-Path $repoRoot 'scripts\sync-memory.ps1'
-    if (Test-Path $syncMemoryScript) {
-        & $syncMemoryScript
-    }
-}
-
-if ($DryRun) {
+        if ($DryRun) {
             Write-Host "[DryRun][Git] Crearia $targetPath desde git/gitignore_global" -ForegroundColor DarkCyan
             return
         }
@@ -421,14 +393,7 @@ if ($DryRun) {
         return
     }
 
-    if (-not $DryRun -and -not [string]::IsNullOrWhiteSpace($localRemoteUrl)) {
-    $syncMemoryScript = Join-Path $repoRoot 'scripts\sync-memory.ps1'
-    if (Test-Path $syncMemoryScript) {
-        & $syncMemoryScript
-    }
-}
-
-if ($DryRun) {
+    if ($DryRun) {
         Write-Host "[DryRun][Git] Anadiria a ${targetPath}: $($missing -join ', ')" -ForegroundColor DarkCyan
         return
     }
