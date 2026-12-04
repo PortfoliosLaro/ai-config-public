@@ -63,13 +63,17 @@ COPIED=0
 while IFS= read -r rel; do
   [[ -z "$rel" ]] && continue
   case "$rel" in
-    work/*|local/*|.ai-config.local.json) continue ;;
+    work/*|local/*|.ai-config.local.json|README.public.md) continue ;;
   esac
   [[ ! -f "$REPO_ROOT/$rel" ]] && continue
   mkdir -p "$TMP_DIR/$(dirname "$rel")"
   cp "$REPO_ROOT/$rel" "$TMP_DIR/$rel"
   COPIED=$((COPIED + 1))
 done < <(git -C "$REPO_ROOT" ls-files)
+
+if [[ -f "$REPO_ROOT/README.public.md" ]]; then
+  cp "$REPO_ROOT/README.public.md" "$TMP_DIR/README.md"
+fi
 
 echo "[Publish] Instantanea limpia preparada ($COPIED archivos) -> $REMOTE_URL"
 if [[ "$DRY_RUN" -eq 1 ]]; then

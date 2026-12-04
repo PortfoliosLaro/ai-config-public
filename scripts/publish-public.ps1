@@ -21,7 +21,7 @@ $ErrorActionPreference = 'Stop'
 $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $cfgPath = Join-Path $repoRoot '.ai-config.local.json'
-$excludePaths = @('work/', 'local/', '.ai-config.local.json')
+$excludePaths = @('work/', 'local/', '.ai-config.local.json', 'README.public.md')
 $publicGitName = ''
 $publicGitEmail = ''
 
@@ -141,6 +141,11 @@ try {
         }
         Copy-Item -Path $srcFile -Destination $destFile -Force
         $copiedCount++
+    }
+
+    $publicReadme = Join-Path $repoRoot 'README.public.md'
+    if (Test-Path $publicReadme) {
+        Copy-Item -Path $publicReadme -Destination (Join-Path $tmpDir 'README.md') -Force
     }
 
     Write-Host "[Publish] Instantanea limpia preparada ($copiedCount archivos) -> $RemoteUrl" -ForegroundColor Cyan
