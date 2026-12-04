@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "userPromptTransformed": [
+      {
+        "type": "command",
+        "command": "node \"$HOME/.copilot/hooks/mcp-context-router.cjs\"",
+        "powershell": "node \"$env:USERPROFILE\\.copilot\\hooks\\mcp-context-router.cjs\"",
+        "timeoutSec": 3
+      }
+    ]
+  }
+}

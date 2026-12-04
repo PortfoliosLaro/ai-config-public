@@ -1,0 +1,46 @@
+name: Update Vendored Plugins
+
+on:
+  schedule:
+    # Todos los lunes a las 07:00 UTC
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-vendored-plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ai-config
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sincronizar plugins vendoreados desde repos origen
+        run: |
+          python3 scripts/sync-vendored-plugins.py --summary-file /tmp/vendored-summary.md
+
+      - name: Comprobar si hay cambios en plugins/
+        id: check
+        run: |
+          if [[ -n "$(git status --porcelain plugins/)" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Crear o actualizar Pull Request
+        if: steps.check.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'chore(plugins): actualiza plugins vendoreados desde marketplaces'
+          branch: chore/update-vendored-plugins
+          delete-branch: true
+          title: 'chore(plugins): actualización automática de plugins vendoreados'
+          body-path: /tmp/vendored-summary.md

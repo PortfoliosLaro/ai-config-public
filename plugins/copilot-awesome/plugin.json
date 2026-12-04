@@ -1,0 +1,6 @@
+{
+  "name": "copilot-awesome",
+  "displayName": "Dev Stack & Docs Toolkit",
+  "version": "1.2.0",
+  "description": "Skills portables de desarrollo Java/Spring Boot/JUnit, TypeScript, generadores MCP (Java/TS), seguridad de prompts, Playwright, DevOps y conversión de documentos (Word/Excel/PDF a Markdown)."
+}

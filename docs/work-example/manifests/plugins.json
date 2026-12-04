@@ -1,0 +1,12 @@
+{
+  "description": "Plantilla de ejemplo para work/manifests/plugins.json (plugins corporativos locales, nunca versionados en main).",
+  "gemini_marketplace_plugins": [],
+  "copilot_marketplaces": [
+    "https://git.ejemplo.local/ia/marketplace-corporativo.git"
+  ],
+  "copilot_plugins": {
+    "direct": [
+      "https://git.ejemplo.local/ia/plugin-corporativo.git"
+    ]
+  }
+}

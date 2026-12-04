@@ -1,0 +1,40 @@
+name: CI (Anti-fugas y Tests de Sync)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  leak-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ejecutar tests unitarios de check-leaks
+        run: python3 -m unittest tests/test_check_leaks.py
+      - name: Escanear repositorio en busca de fugas
+        run: python3 scripts/check-leaks.py
+
+  test-sync-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ejecutar tests de integracion de sync.sh
+        run: python3 -m unittest tests/test_sync.py
+
+  test-sync-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ejecutar tests de integracion de sync.ps1
+        run: python -m unittest tests/test_sync.py

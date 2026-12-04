@@ -1,0 +1,58 @@
+{
+  "description": "Manifiesto declarativo multiplataforma de plugins externos y propios para replicar el entorno en otros equipos (Windows y Linux/CachyOS).",
+  "gemini_own_plugins": [
+    "copilot-awesome"
+  ],
+  "gemini_marketplace_plugins": [
+    "android-cli-plugin@antigravity-plugins-official",
+    "chrome-devtools-plugin@antigravity-plugins-official",
+    "coderabbit@antigravity-plugins-partners",
+    "context7@antigravity-plugins-partners",
+    "firebase@antigravity-plugins-official",
+    "gdocs@antigravity-plugins-official",
+    "gdrive@antigravity-plugins-official",
+    "gemini-api@antigravity-plugins-official",
+    "google-antigravity-sdk@antigravity-plugins-official",
+    "granola@antigravity-plugins-partners",
+    "modern-web-guidance-plugin@antigravity-plugins-official",
+    "sonarqube@antigravity-plugins-partners",
+    "superpowers@antigravity-plugins-partners"
+  ],
+  "gemini_external_non_marketplace": [],
+  "copilot_marketplaces": [
+    "obra/superpowers-marketplace"
+  ],
+  "copilot_plugins": {
+    "awesome_copilot": [
+      "ai-team-orchestration",
+      "chrome-devtools-plugin",
+      "convert-to-md",
+      "frontend-web-dev",
+      "gem-team",
+      "java-development",
+      "java-mcp-development",
+      "testing-automation",
+      "typescript",
+      "typescript-mcp-development"
+    ],
+    "superpowers_marketplace": [
+      "superpowers"
+    ],
+    "direct": [
+      "github/awesome-copilot:plugins/security-best-practices"
+    ]
+  },
+  "copilot_ui_plugins_optional": [
+    "agent-radar",
+    "ai-credits-breakdown",
+    "ai-ready",
+    "awesome-copilot",
+    "backrooms-canvas",
+    "chromium-control-canvas",
+    "color-orb",
+    "edit-tutorial",
+    "java-modernization-studio",
+    "token-pacman",
+    "where-was-i"
+  ]
+}

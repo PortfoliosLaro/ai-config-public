@@ -1,0 +1,45 @@
+{
+  "mcpServers": {
+    "oraios/serena": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.13",
+        "--from",
+        "serena-agent==2.1.0",
+        "serena",
+        "start-mcp-server",
+        "--project-from-cwd",
+        "--context",
+        "ide-assistant"
+      ],
+      "tools": [
+        "*"
+      ]
+    },
+    "io.github.upstash/context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "Authorization": "${CONTEXT7_AUTHORIZATION}"
+      },
+      "tools": [
+        "*"
+      ]
+    },
+    "io.github.ChromeDevTools/chrome-devtools-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--registry",
+        "https://registry.npmjs.org",
+        "chrome-devtools-mcp@1.12.0"
+      ],
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}

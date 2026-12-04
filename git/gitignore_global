@@ -1,0 +1,43 @@
+# OS / Visual Studio
+Thumbs.db
+.DS_Store
+*.obj
+*.exe
+*.pdb
+*.user
+*.aps
+*.pch
+*.vspscc
+*_i.c
+*_p.c
+*.ncb
+*.suo
+*.tlb
+*.tlh
+*.bak
+*.cache
+*.ilk
+*.log
+*.dll
+*.lib
+*.sbr
+
+# AI tools & personal agent configs (global, never per-project .gitignore)
+.serena/
+.superpowers/
+docs/superpowers/
+**/superpowers/
+.agents/
+.agent/
+_agents/
+_agent/
+.claude/
+.copilot/
+.cursor/
+.windsurf/
+GEMINI.md
+CLAUDE.md
+.java-formatter-hook
+
+# VS Code (local IDE config)
+.vscode/

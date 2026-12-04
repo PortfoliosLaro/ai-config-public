@@ -1,0 +1,31 @@
+{
+  "description": "Manifiesto declarativo de plugins vendoreados en plugins/ para sincronizar sus skills desde repositorios/marketplaces origen mediante GitHub Actions.",
+  "plugins": [
+    {
+      "name": "copilot-awesome",
+      "repo": "https://github.com/github/awesome-copilot.git",
+      "ref": "main",
+      "target_dir": "plugins/copilot-awesome/skills",
+      "skills": [
+        "ai-prompt-engineering-safety-review",
+        "convert-excel-to-md",
+        "convert-pdf-to-md",
+        "convert-word-to-md",
+        "create-spring-boot-java-project",
+        "gem-devops-guidelines",
+        "java-docs",
+        "java-junit",
+        "java-mcp-server-generator",
+        "java-springboot",
+        "playwright-explore-website",
+        "playwright-generate-test",
+        "typescript-build-references",
+        "typescript-mcp-server-generator",
+        "typescript-project-setup",
+        "typescript-publish-types",
+        "typescript-strict",
+        "typescript-update"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Plantilla de ejemplo para work/manifests/vendored-plugins.json (plugins/skills corporativos sincronizados localmente en work/).",
+  "plugins": [
+    {
+      "name": "ejemplo-plugin-corporativo",
+      "repo": "https://git.ejemplo.local/ia/ejemplo-plugin-corporativo.git",
+      "ref": "main",
+      "target_dir": "work/plugins/ejemplo-plugin-corporativo/skills",
+      "skills": [
+        "mi-skill-corporativa"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Capa corporativa local (exclusiva de este equipo; nunca se sube a GitHub)
+work/
+
+# Capa personal local y estado por máquina (nunca se sube a GitHub)
+local/
+.ai-config.local.json
+
+# Ficheros locales y temporales
+*.local.*
+*.log
+*.tmp
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
