@@ -77,6 +77,7 @@ Qué deja configurado automáticamente `setup.sh` / `setup.ps1`:
 - **Instalar/actualizar plugins de Marketplace**: `update-ai-plugins` (admite `--dry-run` / `-DryRun` y `--install-only` / `-InstallOnly`)
 - **Diagnóstico del entorno**: `ai-doctor` (ejecuta `doctor.ps1` / `doctor.sh`)
 - **Sincronizar memoria personal (`local/`)**: `sync-memory` (si configuraste `localRemoteUrl`)
+- **Publicar instantánea limpia en espejo público**: `./scripts/publish-public.sh` (Linux/macOS) / `.\scripts\publish-public.ps1` (Windows)
 - **Simular sin escribir**: `sync-ai --dry-run` / `sync-ai -DryRun`
 - **Hacer copia de seguridad antes de sobrescribir** (útil si el PC tenía una migración parcial previa): añade `--backup` (Linux) o `-Backup` (Windows) a `setup` o `sync`. Los respaldos se guardan en `~/ai-config-backups/<fecha>/`.
 
